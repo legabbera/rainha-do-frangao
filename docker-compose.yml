@@ -1,0 +1,18 @@
+services:
+  rainha-do-frangao:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rainha-do-frangao-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - ./public/uploads:/app/public/uploads
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/menu"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
