@@ -22,12 +22,12 @@ export function SplashScreen({ forceShow = false, onFinish }: SplashScreenProps)
       setPhase("in");
     }
 
-    // 1s fade-in + 0.6s destaque = 1.6s -> inicia 1s fade-out -> encerra em 2.6s
-    const outTimer = setTimeout(() => setPhase("out"), 1600);
+    // 1.5s fade-in + 0.6s destaque = 2.1s -> inicia 1.5s fade-out -> encerra em 3.6s
+    const outTimer = setTimeout(() => setPhase("out"), 2100);
     const doneTimer = setTimeout(() => {
       setPhase("done");
       onFinish?.();
-    }, 2600);
+    }, 3600);
 
     return () => {
       clearTimeout(outTimer);

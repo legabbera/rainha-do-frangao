@@ -50,9 +50,9 @@
 }
 
 .animate-splash-in {
-  animation: splashFadeInZoom 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: splashFadeInZoom 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-splash-out {
-  animation: splashFadeOut 1s ease-in-out forwards;
+  animation: splashFadeOut 1.5s ease-in-out forwards;
 }
