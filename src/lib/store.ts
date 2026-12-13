@@ -1,5 +1,6 @@
 import {
   BotSettings,
+  CardTerminal,
   DeliveryFee,
   DeliveryRecord,
   DriverProfile,
@@ -16,6 +17,7 @@ export interface AppDatabase {
   menuItems: MenuItem[];
   deliveryFees: DeliveryFee[];
   drivers: DriverProfile[];
+  terminals: CardTerminal[];
   orders: Order[];
   payments: PaymentRecord[];
   deliveries: DeliveryRecord[];
@@ -457,11 +459,33 @@ function createInitialDb(): AppDatabase {
     }
   ];
 
+  const terminals: CardTerminal[] = [
+    {
+      id: "term-1",
+      name: "Point Pro Balcão",
+      provider: "Mercado Pago Point",
+      usage: "balcao",
+      debit_fee: 1.99,
+      credit_fee: 4.74,
+      active: true
+    },
+    {
+      id: "term-2",
+      name: "Ton Motoboy 01",
+      provider: "Ton / Stone",
+      usage: "delivery",
+      debit_fee: 1.39,
+      credit_fee: 3.19,
+      active: true
+    }
+  ];
+
   return {
     nextOrderNumber: 1005,
     menuItems,
     deliveryFees,
     drivers,
+    terminals,
     orders,
     payments,
     deliveries,

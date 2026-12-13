@@ -6,6 +6,7 @@ export async function GET() {
   return NextResponse.json({
     ok: true,
     payments: db.payments,
+    terminals: db.terminals,
     preferredMode: db.settings.preferred_payment_mode,
     settings: db.settings
   });
@@ -15,6 +16,32 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const db = getDb();
+
+    if (body.action === "add_terminal") {
+      const terminal = {
+        id: `term-${Date.now()}`,
+        name: body.name || "Nova Maquininha",
+        provider: body.provider || "Mercado Pago Point",
+        usage: (body.usage as "balcao" | "delivery" | "ambos") || "ambos",
+        debit_fee: Number(body.debit_fee || 1.99),
+        credit_fee: Number(body.credit_fee || 4.74),
+        active: true
+      };
+      db.terminals.push(terminal);
+      return NextResponse.json({ ok: true, terminal });
+    }
+
+    if (body.action === "toggle_terminal") {
+      const t = db.terminals.find((x) => x.id === body.id);
+      if (t) t.active = !t.active;
+      return NextResponse.json({ ok: true, terminal: t });
+    }
+
+    if (body.action === "delete_terminal") {
+      db.terminals = db.terminals.filter((x) => x.id !== body.id);
+      return NextResponse.json({ ok: true });
+    }
+
     const order = db.orders.find((o) => o.id === body.order_id);
     if (!order) {
       return NextResponse.json({ ok: false, error: "Pedido não encontrado" }, { status: 404 });

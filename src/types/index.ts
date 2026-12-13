@@ -1,4 +1,14 @@
-export type UserRole = "admin" | "attendant" | "delivery";
+export type UserRole = "dono" | "vendedor" | "entregador";
+
+export interface CardTerminal {
+  id: string;
+  name: string;
+  provider: string;
+  usage: "balcao" | "delivery" | "ambos";
+  debit_fee: number;
+  credit_fee: number;
+  active: boolean;
+}
 
 export interface UserSession {
   id: string;

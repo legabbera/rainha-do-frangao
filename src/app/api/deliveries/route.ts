@@ -80,6 +80,22 @@ export async function PATCH(req: NextRequest) {
       }
     }
 
+    if (body.action === "confirm_payment") {
+      delivery.payment_status = "pago";
+      delivery.amount_to_collect = 0;
+      const order = db.orders.find((o) => o.id === delivery.order_id);
+      if (order) {
+        order.payment_status = "pago";
+        order.updated_at = new Date().toISOString();
+      }
+      const pay = db.payments.find((p) => p.order_id === delivery.order_id);
+      if (pay) {
+        pay.status = "pago";
+        pay.paid_at = new Date().toISOString();
+      }
+      return NextResponse.json({ ok: true, delivery });
+    }
+
     if (body.status) {
       delivery.status = body.status;
       const order = db.orders.find((o) => o.id === delivery.order_id);
