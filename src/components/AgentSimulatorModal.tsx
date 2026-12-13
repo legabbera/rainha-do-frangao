@@ -95,11 +95,11 @@ export function AgentSimulatorModal({ onClose }: { onClose: () => void }) {
           />
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#120E0C]">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 space-y-3 bg-[#120E0C]">
           {bubbles.map((b) => (
             <div key={b.id} className={`flex ${b.sender === "client" ? "justify-end" : "justify-start"}`}>
               <div
-                className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm whitespace-pre-wrap ${
+                className={`max-w-[85%] min-w-0 rounded-2xl px-3.5 py-2.5 text-sm whitespace-pre-wrap break-words [overflow-wrap:anywhere] overflow-hidden ${
                   b.sender === "client"
                     ? "bg-emerald-700/90 text-white rounded-br-sm"
                     : "bg-[#261E1A] border border-amber-500/20 text-amber-50 rounded-bl-sm"
@@ -112,7 +112,7 @@ export function AgentSimulatorModal({ onClose }: { onClose: () => void }) {
                     className="w-full h-36 object-cover rounded-xl mb-2 border border-amber-500/20"
                   />
                 )}
-                <p>{b.text}</p>
+                <p className="break-words [overflow-wrap:anywhere]">{b.text}</p>
                 {b.meta && (
                   <p className="mt-1.5 text-[10px] text-amber-400/80 flex items-center gap-1">
                     <Sparkles className="h-3 w-3" /> {b.meta}
