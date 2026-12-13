@@ -7,7 +7,6 @@ import {
   Bot,
   ClipboardList,
   CreditCard,
-  Crown,
   HeartHandshake,
   Home,
   LayoutDashboard,
@@ -42,19 +41,17 @@ export function AppShell({
   const [simOpen, setSimOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex bg-[#14100E] text-amber-50">
+    <div className="min-h-screen flex bg-[#FFFDF7] text-stone-900">
       {/* Sidebar Desktop */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-amber-500/15 bg-[#191310]">
-        <div className="flex items-center gap-3 px-5 py-5 border-b border-amber-500/15">
-          <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-stone-950 shadow-lg shadow-amber-900/40">
-            <Crown className="h-6 w-6" />
-          </div>
-          <div>
-            <p className="font-display text-lg font-bold leading-tight text-amber-400">
-              Rainha do Frangão
-            </p>
-            <p className="text-[11px] text-stone-400">Gestão & WhatsApp IA</p>
-          </div>
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-red-900/20 bg-gradient-to-b from-[#991B1B] via-[#B91C1C] to-[#7F1D1D] text-white">
+        <div className="flex items-center justify-center px-4 py-4 border-b border-white/15">
+          <Link href="/" className="block">
+            <img
+              src="/logo.png"
+              alt="Rainha do Frangão"
+              className="h-16 w-auto object-contain drop-shadow-md"
+            />
+          </Link>
         </div>
 
         <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
@@ -65,10 +62,10 @@ export function AppShell({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
+                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${
                   active
-                    ? "bg-gradient-to-r from-amber-500/20 to-orange-600/15 text-amber-300 border border-amber-500/30"
-                    : "text-stone-300 hover:bg-white/5 hover:text-amber-100"
+                    ? "bg-amber-400 text-stone-950 shadow-md shadow-black/15"
+                    : "text-amber-50/90 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" />
@@ -78,13 +75,13 @@ export function AppShell({
           })}
         </nav>
 
-        <div className="p-4 border-t border-amber-500/15 space-y-2">
+        <div className="p-4 border-t border-white/15 space-y-2">
           <button onClick={() => setSimOpen(true)} className="btn-gold w-full text-xs">
             <Bot className="h-4 w-4" />
             Simulador WhatsApp IA
           </button>
-          <p className="text-[11px] text-center text-stone-500">
-            VPS Hostinger • Free Tier Ready
+          <p className="text-[11px] text-center text-amber-200/75">
+            Rainha do Frangão • Gestão
           </p>
         </div>
       </aside>
@@ -92,14 +89,11 @@ export function AppShell({
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div className="fixed inset-0 bg-black/70" onClick={() => setMobileOpen(false)} />
-          <div className="relative w-72 max-w-[85vw] bg-[#191310] border-r border-amber-500/20 flex flex-col z-10">
-            <div className="flex items-center justify-between px-4 py-4 border-b border-amber-500/15">
-              <div className="flex items-center gap-2.5">
-                <Crown className="h-6 w-6 text-amber-400" />
-                <span className="font-display font-bold text-amber-400">Rainha do Frangão</span>
-              </div>
-              <button onClick={() => setMobileOpen(false)} className="p-1.5 text-stone-400 hover:text-white">
+          <div className="fixed inset-0 bg-black/60" onClick={() => setMobileOpen(false)} />
+          <div className="relative w-72 max-w-[85vw] bg-gradient-to-b from-[#991B1B] to-[#7F1D1D] text-white flex flex-col z-10 shadow-2xl">
+            <div className="flex items-center justify-between px-4 py-4 border-b border-white/15">
+              <img src="/logo.png" alt="Rainha do Frangão" className="h-11 w-auto" />
+              <button onClick={() => setMobileOpen(false)} className="p-1.5 text-amber-100 hover:text-white">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -112,10 +106,10 @@ export function AppShell({
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium ${
+                    className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold ${
                       active
-                        ? "bg-amber-500/20 text-amber-300 border border-amber-500/30"
-                        : "text-stone-300 hover:bg-white/5"
+                        ? "bg-amber-400 text-stone-950"
+                        : "text-amber-50/90 hover:bg-white/10"
                     }`}
                   >
                     <Icon className="h-4 w-4" />
@@ -124,7 +118,7 @@ export function AppShell({
                 );
               })}
             </nav>
-            <div className="p-4 border-t border-amber-500/15">
+            <div className="p-4 border-t border-white/15">
               <button
                 onClick={() => {
                   setMobileOpen(false);
@@ -142,25 +136,25 @@ export function AppShell({
 
       {/* Main Area */}
       <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
-        <header className="sticky top-0 z-30 border-b border-amber-500/15 bg-[#14100E]/90 backdrop-blur-md px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+        <header className="sticky top-0 z-30 border-b border-amber-200/80 bg-white/95 backdrop-blur-md px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden p-2 rounded-xl border border-amber-500/20 text-amber-300"
+              className="lg:hidden p-2 rounded-xl border border-amber-300 text-red-700 bg-amber-50"
               aria-label="Abrir menu"
             >
               <Menu className="h-5 w-5" />
             </button>
             <div className="min-w-0">
-              <h1 className="font-display text-xl sm:text-2xl font-bold text-amber-100 truncate">
+              <h1 className="font-display text-xl sm:text-2xl font-bold text-red-800 truncate">
                 {title}
               </h1>
-              {subtitle && <p className="text-xs sm:text-sm text-stone-400 truncate">{subtitle}</p>}
+              {subtitle && <p className="text-xs sm:text-sm text-stone-500 truncate">{subtitle}</p>}
             </div>
           </div>
 
-          <button onClick={() => setSimOpen(true)} className="btn-outline text-xs shrink-0">
-            <Bot className="h-4 w-4 text-amber-400" />
+          <button onClick={() => setSimOpen(true)} className="btn-red text-xs shrink-0">
+            <Bot className="h-4 w-4 text-amber-300" />
             <span className="hidden sm:inline">Testar Agente IA</span>
           </button>
         </header>

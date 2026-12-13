@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
@@ -148,7 +148,7 @@ export default function CardapioPage() {
       subtitle="CRUD de produtos com upload de imagem otimizada para WhatsApp + Taxas de Entrega"
     >
       {toast && (
-        <div className="mb-4 rounded-xl border border-emerald-500/30 bg-emerald-500/15 px-4 py-2.5 text-sm text-emerald-200">
+        <div className="mb-4 rounded-xl border border-emerald-500/30 bg-emerald-500/15 px-4 py-2.5 text-sm text-emerald-800">
           {toast}
         </div>
       )}
@@ -156,8 +156,8 @@ export default function CardapioPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Formulário Novo Item */}
         <form onSubmit={addItem} className="card-royal p-5 space-y-3 h-fit">
-          <h2 className="font-semibold text-amber-100 flex items-center gap-2">
-            <Plus className="h-4 w-4 text-amber-400" />
+          <h2 className="font-semibold text-stone-900 flex items-center gap-2">
+            <Plus className="h-4 w-4 text-red-600" />
             Novo Item do Cardápio
           </h2>
           <input
@@ -194,7 +194,7 @@ export default function CardapioPage() {
           </div>
 
           <div className="space-y-2">
-            <label className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-amber-500/35 bg-[#14100E] p-3 text-xs text-amber-300 cursor-pointer hover:bg-amber-500/10">
+            <label className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-amber-500/35 bg-amber-50/70 p-3 text-xs text-red-700 cursor-pointer hover:bg-amber-500/10">
               <ImagePlus className="h-4 w-4" />
               <span>{uploading ? "Otimizando e enviando..." : "Upload de Imagem (compressão WebP)"}</span>
               <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
@@ -209,7 +209,7 @@ export default function CardapioPage() {
               <img
                 src={imageUrl}
                 alt="Preview"
-                className="w-full h-32 object-cover rounded-xl border border-amber-500/20"
+                className="w-full h-32 object-cover rounded-xl border border-amber-300"
               />
             )}
           </div>
@@ -233,23 +233,23 @@ export default function CardapioPage() {
                 <div className="p-4 flex-1 flex flex-col justify-between gap-3">
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <span className="text-[11px] text-amber-400 font-medium">{item.category}</span>
-                      <span className="font-mono font-bold text-amber-300">
+                      <span className="text-[11px] text-red-600 font-medium">{item.category}</span>
+                      <span className="font-mono font-bold text-red-700">
                         R$ {item.price.toFixed(2)}
                       </span>
                     </div>
-                    <h3 className="font-semibold text-amber-100 mt-0.5">{item.name}</h3>
+                    <h3 className="font-semibold text-stone-900 mt-0.5">{item.name}</h3>
                     <p className="text-xs text-stone-400 mt-1 line-clamp-2">{item.description}</p>
                   </div>
 
-                  <div className="flex items-center justify-between pt-2 border-t border-amber-500/10">
+                  <div className="flex items-center justify-between pt-2 border-t border-amber-200/70">
                     <button
                       onClick={() => toggleAvailable(item)}
-                      className="text-xs inline-flex items-center gap-1.5 text-stone-300 hover:text-amber-300"
+                      className="text-xs inline-flex items-center gap-1.5 text-stone-600 hover:text-red-700"
                     >
                       {item.available ? (
                         <>
-                          <Pause className="h-3.5 w-3.5 text-amber-400" /> Pausar
+                          <Pause className="h-3.5 w-3.5 text-red-600" /> Pausar
                         </>
                       ) : (
                         <>
@@ -271,8 +271,8 @@ export default function CardapioPage() {
 
           {/* Taxas de Entrega */}
           <div className="card-royal p-5 space-y-4">
-            <h2 className="font-semibold text-amber-100 flex items-center gap-2">
-              <Truck className="h-4 w-4 text-amber-400" />
+            <h2 className="font-semibold text-stone-900 flex items-center gap-2">
+              <Truck className="h-4 w-4 text-red-600" />
               Taxas de Entrega & Retirada
             </h2>
 
@@ -320,11 +320,11 @@ export default function CardapioPage() {
               {fees.map((f) => (
                 <div key={f.id} className="py-2.5 flex items-center justify-between text-sm">
                   <div>
-                    <p className="font-medium text-amber-100">{f.name}</p>
+                    <p className="font-medium text-stone-900">{f.name}</p>
                     <p className="text-xs text-stone-400">{f.region_or_rule}</p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="font-mono font-semibold text-amber-300">
+                    <span className="font-mono font-semibold text-red-700">
                       {f.fee === 0 ? "Grátis" : `R$ ${f.fee.toFixed(2)}`}
                     </span>
                     <button onClick={() => removeFee(f.id)} className="text-red-400 hover:text-red-300">
@@ -340,3 +340,4 @@ export default function CardapioPage() {
     </AppShell>
   );
 }
+

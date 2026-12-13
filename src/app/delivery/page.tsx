@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
@@ -115,7 +115,7 @@ export default function DeliveryPage() {
       subtitle="Atribuição de pedidos pela loja + Área exclusiva do entregador protegida por login e senha"
     >
       {toast && (
-        <div className="mb-4 rounded-xl border border-emerald-500/30 bg-emerald-500/15 px-4 py-2.5 text-sm text-emerald-200">
+        <div className="mb-4 rounded-xl border border-emerald-500/30 bg-emerald-500/15 px-4 py-2.5 text-sm text-emerald-800">
           {toast}
         </div>
       )}
@@ -130,7 +130,7 @@ export default function DeliveryPage() {
           className={`px-4 py-2 rounded-xl text-sm font-medium border transition ${
             tab === "gestao"
               ? "bg-amber-500 text-stone-950 border-amber-400"
-              : "bg-[#1E1815] text-stone-300 border-amber-500/20"
+              : "bg-white text-stone-600 border-amber-300"
           }`}
         >
           Gestão de Entregas (Loja)
@@ -143,7 +143,7 @@ export default function DeliveryPage() {
           className={`px-4 py-2 rounded-xl text-sm font-medium border transition inline-flex items-center gap-2 ${
             tab === "entregador"
               ? "bg-amber-500 text-stone-950 border-amber-400"
-              : "bg-[#1E1815] text-stone-300 border-amber-500/20"
+              : "bg-white text-stone-600 border-amber-300"
           }`}
         >
           <KeyRound className="h-4 w-4" />
@@ -160,30 +160,30 @@ export default function DeliveryPage() {
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono font-bold text-amber-400">#{del.order_number}</span>
-                      <span className="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300">
+                      <span className="font-mono font-bold text-red-600">#{del.order_number}</span>
+                      <span className="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/15 text-red-700">
                         {del.status.replaceAll("_", " ")}
                       </span>
                     </div>
-                    <h3 className="font-semibold text-amber-100 mt-1">{del.customer_name}</h3>
+                    <h3 className="font-semibold text-stone-900 mt-1">{del.customer_name}</h3>
                     <p className="text-xs text-stone-400 flex items-center gap-1 mt-0.5">
-                      <MapPin className="h-3.5 w-3.5 text-amber-400" />
+                      <MapPin className="h-3.5 w-3.5 text-red-600" />
                       {del.customer_address} — {del.neighborhood}
                     </p>
                   </div>
                   <div className="text-right text-xs">
-                    <p className="font-mono font-bold text-amber-300">
+                    <p className="font-mono font-bold text-red-700">
                       {del.payment_status === "pago"
                         ? "JÁ PAGO"
                         : `COBRAR R$ ${del.amount_to_collect.toFixed(2)}`}
                     </p>
                     {del.change_for && (
-                      <p className="text-orange-300">Troco p/ R$ {del.change_for.toFixed(2)}</p>
+                      <p className="text-orange-700">Troco p/ R$ {del.change_for.toFixed(2)}</p>
                     )}
                   </div>
                 </div>
 
-                <p className="text-xs text-stone-300 bg-[#14100E] p-2.5 rounded-xl border border-amber-500/10">
+                <p className="text-xs text-stone-600 bg-amber-50/70 p-2.5 rounded-xl border border-amber-200/70">
                   {del.items_summary}
                 </p>
 
@@ -231,8 +231,8 @@ export default function DeliveryPage() {
           {/* Cadastro de Entregadores */}
           <div className="space-y-4">
             <form onSubmit={handleCreateDriver} className="card-royal p-5 space-y-3">
-              <h2 className="font-semibold text-amber-100 flex items-center gap-2 text-sm">
-                <Plus className="h-4 w-4 text-amber-400" />
+              <h2 className="font-semibold text-stone-900 flex items-center gap-2 text-sm">
+                <Plus className="h-4 w-4 text-red-600" />
                 Cadastrar Entregador
               </h2>
               <input
@@ -277,10 +277,10 @@ export default function DeliveryPage() {
             <div className="card-royal p-5 space-y-2">
               <h3 className="text-xs font-semibold uppercase text-stone-400">Equipe Ativa</h3>
               {drivers.map((d) => (
-                <div key={d.id} className="p-2.5 rounded-xl bg-[#14100E] border border-amber-500/10 text-xs">
-                  <p className="font-medium text-amber-100">{d.name}</p>
+                <div key={d.id} className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/70 text-xs">
+                  <p className="font-medium text-stone-900">{d.name}</p>
                   <p className="text-stone-400">{d.email}</p>
-                  <p className="text-amber-400/90 mt-0.5">{d.deliveredToday} entregas hoje</p>
+                  <p className="text-red-600/90 mt-0.5">{d.deliveredToday} entregas hoje</p>
                 </div>
               ))}
             </div>
@@ -290,11 +290,11 @@ export default function DeliveryPage() {
         /* Tela de Login do Entregador */
         <form onSubmit={handleDriverLogin} className="card-royal max-w-md mx-auto p-6 space-y-4">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-amber-500/15 text-amber-400">
+            <div className="p-2.5 rounded-xl bg-amber-500/15 text-red-600">
               <Truck className="h-6 w-6" />
             </div>
             <div>
-              <h2 className="font-semibold text-amber-100">Login do Entregador</h2>
+              <h2 className="font-semibold text-stone-900">Login do Entregador</h2>
               <p className="text-xs text-stone-400">Acesso protegido para visualizar rotas e dar baixa</p>
             </div>
           </div>
@@ -325,8 +325,8 @@ export default function DeliveryPage() {
             Entrar no Painel do Entregador
           </button>
           <p className="text-[11px] text-center text-stone-400">
-            Demo: <span className="font-mono text-amber-300">carlos@rainhadofrangao.com.br</span> • Senha:{" "}
-            <span className="font-mono text-amber-300">1234</span>
+            Demo: <span className="font-mono text-red-700">carlos@rainhadofrangao.com.br</span> • Senha:{" "}
+            <span className="font-mono text-red-700">1234</span>
           </p>
         </form>
       ) : (
@@ -336,7 +336,7 @@ export default function DeliveryPage() {
             <div className="flex items-center gap-3">
               <UserCheck className="h-5 w-5 text-emerald-400" />
               <div>
-                <p className="font-semibold text-amber-100">{loggedDriver.name}</p>
+                <p className="font-semibold text-stone-900">{loggedDriver.name}</p>
                 <p className="text-xs text-stone-400">{loggedDriver.vehicle}</p>
               </div>
             </div>
@@ -356,12 +356,12 @@ export default function DeliveryPage() {
             {deliveries.map((del) => (
               <div key={del.id} className="card-royal p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-lg font-bold text-amber-400">#{del.order_number}</span>
+                  <span className="font-mono text-lg font-bold text-red-600">#{del.order_number}</span>
                   <span
                     className={`text-xs px-2.5 py-0.5 rounded-full font-semibold ${
                       del.payment_status === "pago"
-                        ? "bg-emerald-500/20 text-emerald-300"
-                        : "bg-orange-500/20 text-orange-300"
+                        ? "bg-emerald-500/20 text-emerald-700"
+                        : "bg-orange-500/20 text-orange-700"
                     }`}
                   >
                     {del.payment_status === "pago"
@@ -371,19 +371,19 @@ export default function DeliveryPage() {
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-amber-100">{del.customer_name}</h3>
-                  <p className="text-sm text-stone-300 mt-0.5">
+                  <h3 className="font-semibold text-stone-900">{del.customer_name}</h3>
+                  <p className="text-sm text-stone-600 mt-0.5">
                     {del.customer_address} — {del.neighborhood}
                   </p>
-                  {del.notes && <p className="text-xs text-amber-300 mt-1">Obs: {del.notes}</p>}
+                  {del.notes && <p className="text-xs text-red-700 mt-1">Obs: {del.notes}</p>}
                   {del.change_for && (
-                    <p className="text-xs text-orange-300 font-semibold mt-1">
+                    <p className="text-xs text-orange-700 font-semibold mt-1">
                       Levar troco para R$ {del.change_for.toFixed(2)}
                     </p>
                   )}
                 </div>
 
-                <p className="text-xs text-stone-400 bg-[#14100E] p-2.5 rounded-xl">{del.items_summary}</p>
+                <p className="text-xs text-stone-400 bg-amber-50/70 p-2.5 rounded-xl">{del.items_summary}</p>
 
                 <div className="flex flex-wrap gap-2 pt-1">
                   <a
@@ -403,7 +403,7 @@ export default function DeliveryPage() {
                     rel="noreferrer"
                     className="btn-outline text-xs py-2"
                   >
-                    <Navigation className="h-3.5 w-3.5 text-amber-400" />
+                    <Navigation className="h-3.5 w-3.5 text-red-600" />
                     Mapa
                   </a>
 
@@ -446,3 +446,4 @@ export default function DeliveryPage() {
     </AppShell>
   );
 }
+

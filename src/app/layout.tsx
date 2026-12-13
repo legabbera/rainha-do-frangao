@@ -20,7 +20,12 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Rainha do Frangão — Gestão, Delivery & WhatsApp IA",
   description:
-    "App Web completo para gestão de pedidos, cardápio com imagens, pagamentos Pix/Gateway, entregas com painel do entregador e atendimento automatizado via WhatsApp com IA."
+    "App Web completo para gestão de pedidos, cardápio com imagens, pagamentos Pix/Gateway, entregas com painel do entregador e atendimento automatizado via WhatsApp com IA.",
+  icons: {
+    icon: "/favicon.png",
+    shortcut: "/favicon.png",
+    apple: "/favicon.png"
+  }
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

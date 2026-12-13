@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
@@ -83,7 +83,7 @@ export default function AgradecimentoPage() {
       subtitle="Configure a mensagem automática após a entrega ou pagamento e acompanhe avaliações"
     >
       {toast && (
-        <div className="mb-4 rounded-xl border border-emerald-500/30 bg-emerald-500/15 px-4 py-2.5 text-sm text-emerald-200">
+        <div className="mb-4 rounded-xl border border-emerald-500/30 bg-emerald-500/15 px-4 py-2.5 text-sm text-emerald-800">
           {toast}
         </div>
       )}
@@ -92,11 +92,11 @@ export default function AgradecimentoPage() {
         {/* Editor de Template */}
         <form onSubmit={saveTemplate} className="card-royal p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-semibold text-amber-100 flex items-center gap-2">
-              <HeartHandshake className="h-4 w-4 text-amber-400" />
+            <h2 className="font-semibold text-stone-900 flex items-center gap-2">
+              <HeartHandshake className="h-4 w-4 text-red-600" />
               Template de Mensagem
             </h2>
-            <label className="flex items-center gap-2 text-xs text-stone-300 cursor-pointer">
+            <label className="flex items-center gap-2 text-xs text-stone-600 cursor-pointer">
               <input
                 type="checkbox"
                 checked={autoTrigger}
@@ -114,15 +114,15 @@ export default function AgradecimentoPage() {
             className="input-royal"
           />
 
-          <div className="flex flex-wrap gap-1.5 text-[11px] text-amber-300">
+          <div className="flex flex-wrap gap-1.5 text-[11px] text-red-700">
             <span className="px-2 py-0.5 rounded bg-amber-500/10 font-mono">{"{nome_cliente}"}</span>
             <span className="px-2 py-0.5 rounded bg-amber-500/10 font-mono">{"{numero_pedido}"}</span>
             <span className="px-2 py-0.5 rounded bg-amber-500/10 font-mono">{"{nome_loja}"}</span>
           </div>
 
-          <div className="rounded-xl bg-[#14100E] p-3.5 border border-amber-500/15">
+          <div className="rounded-xl bg-amber-50/70 p-3.5 border border-amber-200">
             <p className="text-[11px] uppercase text-stone-400 mb-1">Prévia no WhatsApp</p>
-            <p className="text-xs text-amber-50 whitespace-pre-wrap">{preview}</p>
+            <p className="text-xs text-stone-800 whitespace-pre-wrap">{preview}</p>
           </div>
 
           <button type="submit" className="btn-gold">
@@ -133,7 +133,7 @@ export default function AgradecimentoPage() {
 
         {/* Disparo Manual */}
         <div className="card-royal p-5 space-y-4 h-fit">
-          <h2 className="font-semibold text-amber-100">Disparo Manual de Agradecimento</h2>
+          <h2 className="font-semibold text-stone-900">Disparo Manual de Agradecimento</h2>
           <p className="text-xs text-stone-400">
             Selecione qualquer pedido para enviar ou reenviar a mensagem de agradecimento agora pelo WhatsApp.
           </p>
@@ -157,8 +157,8 @@ export default function AgradecimentoPage() {
 
       {/* Histórico e Avaliações */}
       <div className="card-royal overflow-hidden">
-        <div className="px-5 py-4 border-b border-amber-500/15">
-          <h2 className="font-semibold text-amber-100">
+        <div className="px-5 py-4 border-b border-amber-200">
+          <h2 className="font-semibold text-stone-900">
             Histórico de Agradecimentos & Avaliações ({logs.length})
           </h2>
         </div>
@@ -167,14 +167,14 @@ export default function AgradecimentoPage() {
             <div key={log.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono font-bold text-amber-400">#{log.order_number}</span>
-                  <span className="font-medium text-amber-100">{log.customer_name}</span>
-                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-white/5 text-stone-300">
+                  <span className="font-mono font-bold text-red-600">#{log.order_number}</span>
+                  <span className="font-medium text-stone-900">{log.customer_name}</span>
+                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">
                     {log.trigger_type}
                   </span>
                 </div>
                 <p className="text-xs text-stone-400">{log.message}</p>
-                {log.feedback && <p className="text-xs text-emerald-300 italic">“{log.feedback}”</p>}
+                {log.feedback && <p className="text-xs text-emerald-700 italic">“{log.feedback}”</p>}
               </div>
 
               <div className="flex items-center gap-1 shrink-0">
@@ -188,7 +188,7 @@ export default function AgradecimentoPage() {
                     <Star
                       className={`h-4 w-4 ${
                         (log.rating || 0) >= star
-                          ? "fill-amber-400 text-amber-400"
+                          ? "fill-amber-400 text-red-600"
                           : "text-stone-600"
                       }`}
                     />
@@ -202,3 +202,4 @@ export default function AgradecimentoPage() {
     </AppShell>
   );
 }
+

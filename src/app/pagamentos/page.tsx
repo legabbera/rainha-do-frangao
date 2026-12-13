@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
@@ -67,7 +67,7 @@ export default function PagamentosPage() {
       subtitle="Operação nas duas modalidades com preferência padrão pela Maneira 1 (Pix Dinâmico / Gateway)"
     >
       {toast && (
-        <div className="mb-4 rounded-xl border border-emerald-500/30 bg-emerald-500/15 px-4 py-2.5 text-sm text-emerald-200">
+        <div className="mb-4 rounded-xl border border-emerald-500/30 bg-emerald-500/15 px-4 py-2.5 text-sm text-emerald-800">
           {toast}
         </div>
       )}
@@ -78,21 +78,21 @@ export default function PagamentosPage() {
           className={`card-royal p-5 space-y-3 border-2 ${
             settings?.preferred_payment_mode !== "maneira_2_manual"
               ? "border-amber-400"
-              : "border-amber-500/15"
+              : "border-amber-200"
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+            <span className="text-xs font-bold uppercase tracking-wider text-red-600 flex items-center gap-1.5">
               <ShieldCheck className="h-4 w-4" />
               Maneira 1 (Preferencial)
             </span>
             {settings?.preferred_payment_mode !== "maneira_2_manual" && (
-              <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">
+              <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700">
                 Padrão Ativo
               </span>
             )}
           </div>
-          <h3 className="font-semibold text-amber-100">Cobrança Automática / Pix Dinâmico via Gateway</h3>
+          <h3 className="font-semibold text-stone-900">Cobrança Automática / Pix Dinâmico via Gateway</h3>
           <p className="text-xs text-stone-400">
             Gera Pix dinâmico / link de pagamento automaticamente ao fechar o pedido no WhatsApp, com
             acompanhamento de status e confirmação automática via webhook (ou baixa manual).
@@ -109,21 +109,21 @@ export default function PagamentosPage() {
           className={`card-royal p-5 space-y-3 border-2 ${
             settings?.preferred_payment_mode === "maneira_2_manual"
               ? "border-amber-400"
-              : "border-amber-500/15"
+              : "border-amber-200"
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-stone-300 flex items-center gap-1.5">
-              <QrCode className="h-4 w-4 text-amber-400" />
+            <span className="text-xs font-bold uppercase tracking-wider text-stone-600 flex items-center gap-1.5">
+              <QrCode className="h-4 w-4 text-red-600" />
               Maneira 2 (Alternativa)
             </span>
             {settings?.preferred_payment_mode === "maneira_2_manual" && (
-              <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">
+              <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700">
                 Padrão Ativo
               </span>
             )}
           </div>
-          <h3 className="font-semibold text-amber-100">Pix Copia e Cola Estático / Pagamento na Entrega</h3>
+          <h3 className="font-semibold text-stone-900">Pix Copia e Cola Estático / Pagamento na Entrega</h3>
           <p className="text-xs text-stone-400">
             Envia sua chave Pix fixa ou opções (Cartão na entrega / Dinheiro com troco) pelo WhatsApp,
             com baixa manual aqui no painel.
@@ -147,9 +147,9 @@ export default function PagamentosPage() {
 
       {/* Histórico de Cobranças */}
       <div className="card-royal overflow-hidden">
-        <div className="px-5 py-4 border-b border-amber-500/15 flex items-center justify-between">
-          <h2 className="font-semibold text-amber-100 flex items-center gap-2">
-            <CreditCard className="h-4 w-4 text-amber-400" />
+        <div className="px-5 py-4 border-b border-amber-200 flex items-center justify-between">
+          <h2 className="font-semibold text-stone-900 flex items-center gap-2">
+            <CreditCard className="h-4 w-4 text-red-600" />
             Histórico de Cobranças ({payments.length})
           </h2>
         </div>
@@ -159,28 +159,28 @@ export default function PagamentosPage() {
             <div key={p.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono font-bold text-amber-400">#{p.order_number}</span>
-                  <span className="font-medium text-amber-100">{p.customer_name}</span>
-                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-white/5 text-stone-300">
+                  <span className="font-mono font-bold text-red-600">#{p.order_number}</span>
+                  <span className="font-medium text-stone-900">{p.customer_name}</span>
+                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">
                     {p.mode === "maneira_1_gateway" ? "Maneira 1 • Gateway" : "Maneira 2 • Manual"}
                   </span>
                 </div>
                 <p className="text-xs text-stone-400">
-                  Método: <span className="text-stone-200">{p.method}</span> • WhatsApp:{" "}
+                  Método: <span className="text-stone-700">{p.method}</span> • WhatsApp:{" "}
                   {p.sent_via_whatsapp ? "Enviado" : "Pendente"}
                   {p.change_for ? ` • Troco para R$ ${p.change_for.toFixed(2)}` : ""}
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono font-bold text-amber-300 mr-2">
+                <span className="font-mono font-bold text-red-700 mr-2">
                   R$ {p.amount.toFixed(2)}
                 </span>
                 <span
                   className={`text-xs px-2.5 py-1 rounded-full font-medium ${
                     p.status === "pago"
-                      ? "bg-emerald-500/15 text-emerald-300"
-                      : "bg-orange-500/15 text-orange-300"
+                      ? "bg-emerald-500/15 text-emerald-700"
+                      : "bg-orange-500/15 text-orange-700"
                   }`}
                 >
                   {p.status.toUpperCase()}
@@ -222,3 +222,4 @@ export default function PagamentosPage() {
     </AppShell>
   );
 }
+

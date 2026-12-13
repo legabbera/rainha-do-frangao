@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
@@ -23,10 +23,10 @@ const STATUS_FLOW: OrderStatus[] = [
 
 const STATUS_BADGE: Record<OrderStatus, { label: string; cls: string }> = {
   novo: { label: "Novo", cls: "bg-sky-500/15 text-sky-300 border-sky-500/30" },
-  aguardando_pagamento: { label: "Aguard. Pgto", cls: "bg-orange-500/15 text-orange-300 border-orange-500/30" },
-  em_preparo: { label: "Em Preparo", cls: "bg-amber-500/15 text-amber-300 border-amber-500/30" },
+  aguardando_pagamento: { label: "Aguard. Pgto", cls: "bg-orange-500/15 text-orange-700 border-orange-500/30" },
+  em_preparo: { label: "Em Preparo", cls: "bg-amber-500/15 text-red-700 border-amber-500/30" },
   em_entrega: { label: "Em Entrega", cls: "bg-purple-500/15 text-purple-300 border-purple-500/30" },
-  entregue: { label: "Entregue", cls: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30" },
+  entregue: { label: "Entregue", cls: "bg-emerald-500/15 text-emerald-700 border-emerald-500/30" },
   cancelado: { label: "Cancelado", cls: "bg-red-500/15 text-red-300 border-red-500/30" }
 };
 
@@ -154,7 +154,7 @@ export default function PedidosPage() {
       subtitle="Gestão de pedidos do WhatsApp IA e balcão com despacho rápido para entregadores"
     >
       {toast && (
-        <div className="mb-4 rounded-xl border border-emerald-500/30 bg-emerald-500/15 px-4 py-2.5 text-sm text-emerald-200">
+        <div className="mb-4 rounded-xl border border-emerald-500/30 bg-emerald-500/15 px-4 py-2.5 text-sm text-emerald-800">
           {toast}
         </div>
       )}
@@ -168,7 +168,7 @@ export default function PedidosPage() {
               className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition ${
                 filter === st
                   ? "bg-amber-500 text-stone-950 border-amber-400"
-                  : "bg-[#1E1815] text-stone-300 border-amber-500/15 hover:border-amber-500/40"
+                  : "bg-white text-stone-600 border-amber-200 hover:border-amber-500/40"
               }`}
             >
               {st === "todos" ? `Todos (${orders.length})` : STATUS_BADGE[st as OrderStatus].label}
@@ -190,21 +190,21 @@ export default function PedidosPage() {
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-bold text-amber-400">#{order.order_number}</span>
+                    <span className="font-mono font-bold text-red-600">#{order.order_number}</span>
                     <span className={`text-[11px] px-2.5 py-0.5 rounded-full border ${badge.cls}`}>
                       {badge.label}
                     </span>
-                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-white/5 text-stone-300">
+                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">
                       {order.source === "whatsapp_ia" ? "WhatsApp IA" : "Manual"}
                     </span>
                   </div>
-                  <h3 className="font-semibold text-amber-100 mt-1">{order.customer_name}</h3>
+                  <h3 className="font-semibold text-stone-900 mt-1">{order.customer_name}</h3>
                   <p className="text-xs text-stone-400">
                     {order.customer_phone} • {order.customer_address} ({order.neighborhood})
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="font-mono text-lg font-bold text-amber-300">
+                  <p className="font-mono text-lg font-bold text-red-700">
                     R$ {order.total.toFixed(2)}
                   </p>
                   <span
@@ -217,7 +217,7 @@ export default function PedidosPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[#14100E] p-3 space-y-1 text-xs text-stone-200 border border-amber-500/10">
+              <div className="rounded-xl bg-amber-50/70 p-3 space-y-1 text-xs text-stone-700 border border-amber-200/70">
                 {order.items.map((item) => (
                   <div key={item.id} className="flex justify-between">
                     <span>
@@ -226,7 +226,7 @@ export default function PedidosPage() {
                     <span className="font-mono text-stone-400">R$ {item.total_price.toFixed(2)}</span>
                   </div>
                 ))}
-                {order.notes && <p className="pt-1.5 text-amber-300/90 italic">Obs: {order.notes}</p>}
+                {order.notes && <p className="pt-1.5 text-red-700/90 italic">Obs: {order.notes}</p>}
               </div>
 
               <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -239,7 +239,7 @@ export default function PedidosPage() {
 
                 {order.payment_status !== "pago" && (
                   <button onClick={() => sendCharge(order.id)} className="btn-outline text-xs py-2">
-                    <CreditCard className="h-3.5 w-3.5 text-amber-400" />
+                    <CreditCard className="h-3.5 w-3.5 text-red-600" />
                     Enviar Cobrança
                   </button>
                 )}
@@ -264,14 +264,14 @@ export default function PedidosPage() {
 
                 <button
                   onClick={() => copySummary(order)}
-                  className="p-2 rounded-xl border border-amber-500/20 text-stone-300 hover:text-amber-300 ml-auto"
+                  className="p-2 rounded-xl border border-amber-300 text-stone-600 hover:text-red-700 ml-auto"
                   title="Copiar resumo"
                 >
                   <Copy className="h-4 w-4" />
                 </button>
                 <button
                   onClick={() => window.print()}
-                  className="p-2 rounded-xl border border-amber-500/20 text-stone-300 hover:text-amber-300"
+                  className="p-2 rounded-xl border border-amber-300 text-stone-600 hover:text-red-700"
                   title="Imprimir"
                 >
                   <Printer className="h-4 w-4" />
@@ -287,7 +287,7 @@ export default function PedidosPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
           <form onSubmit={handleCreateManual} className="card-royal w-full max-w-md p-5 space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="font-semibold text-amber-100">Novo Pedido Manual</h2>
+              <h2 className="font-semibold text-stone-900">Novo Pedido Manual</h2>
               <button type="button" onClick={() => setModalOpen(false)} className="text-stone-400">
                 <X className="h-5 w-5" />
               </button>
@@ -349,3 +349,4 @@ export default function PedidosPage() {
     </AppShell>
   );
 }
+

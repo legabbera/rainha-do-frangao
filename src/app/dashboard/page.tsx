@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useMemo, useState } from "react";
 import { AppShell } from "@/components/AppShell";
@@ -66,9 +66,9 @@ export default function DashboardPage() {
         <div className="card-royal p-5">
           <div className="flex items-center justify-between text-stone-400 text-xs">
             <span>Faturamento do Dia</span>
-            <DollarSign className="h-4 w-4 text-amber-400" />
+            <DollarSign className="h-4 w-4 text-red-600" />
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold text-amber-300">
+          <p className="mt-2 font-mono text-2xl font-bold text-red-700">
             R$ {kpis.revenue.toFixed(2)}
           </p>
           <p className="text-xs text-emerald-400 mt-1">WhatsApp IA + Balcão</p>
@@ -77,18 +77,18 @@ export default function DashboardPage() {
         <div className="card-royal p-5">
           <div className="flex items-center justify-between text-stone-400 text-xs">
             <span>Pedidos Hoje</span>
-            <ShoppingBag className="h-4 w-4 text-amber-400" />
+            <ShoppingBag className="h-4 w-4 text-red-600" />
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold text-amber-100">{kpis.count}</p>
+          <p className="mt-2 font-mono text-2xl font-bold text-stone-900">{kpis.count}</p>
           <p className="text-xs text-stone-400 mt-1">{kpis.inDelivery} em rota de entrega</p>
         </div>
 
         <div className="card-royal p-5">
           <div className="flex items-center justify-between text-stone-400 text-xs">
             <span>Ticket Médio</span>
-            <TrendingUp className="h-4 w-4 text-amber-400" />
+            <TrendingUp className="h-4 w-4 text-red-600" />
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold text-amber-100">
+          <p className="mt-2 font-mono text-2xl font-bold text-stone-900">
             R$ {kpis.avgTicket.toFixed(2)}
           </p>
           <p className="text-xs text-stone-400 mt-1">Com adicionais e taxas</p>
@@ -99,7 +99,7 @@ export default function DashboardPage() {
             <span>Aguardando Pagamento</span>
             <Clock className="h-4 w-4 text-orange-400" />
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold text-orange-300">{kpis.pendingPay}</p>
+          <p className="mt-2 font-mono text-2xl font-bold text-orange-700">{kpis.pendingPay}</p>
           <p className="text-xs text-stone-400 mt-1">Pix Dinâmico / Entrega</p>
         </div>
       </div>
@@ -107,7 +107,7 @@ export default function DashboardPage() {
       {/* Gráfico + Status IA/Alertas */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="card-royal p-5 lg:col-span-2">
-          <h2 className="font-semibold text-amber-100 mb-4">Pedidos por Status</h2>
+          <h2 className="font-semibold text-stone-900 mb-4">Pedidos por Status</h2>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData}>
@@ -129,14 +129,14 @@ export default function DashboardPage() {
 
         <div className="space-y-4">
           <div className="card-royal p-5 space-y-3">
-            <div className="flex items-center gap-2 text-amber-300 font-semibold text-sm">
+            <div className="flex items-center gap-2 text-red-700 font-semibold text-sm">
               <Bot className="h-4 w-4" />
               Agente IA & Webhook
             </div>
-            <div className="text-xs space-y-2 text-stone-300">
+            <div className="text-xs space-y-2 text-stone-600">
               <p className="flex justify-between">
                 <span className="text-stone-400">Provedor IA:</span>
-                <span className="font-mono text-amber-200 uppercase">
+                <span className="font-mono text-red-800 uppercase">
                   {settings?.ai_provider || "gemini"}
                 </span>
               </p>
@@ -154,11 +154,11 @@ export default function DashboardPage() {
           </div>
 
           <div className="card-royal p-5 space-y-3">
-            <div className="flex items-center gap-2 text-amber-300 font-semibold text-sm">
+            <div className="flex items-center gap-2 text-red-700 font-semibold text-sm">
               <AlertTriangle className="h-4 w-4" />
               Alertas Rápidos
             </div>
-            <ul className="space-y-2 text-xs text-stone-300">
+            <ul className="space-y-2 text-xs text-stone-600">
               {kpis.pendingPay > 0 && (
                 <li className="flex items-center gap-2 p-2.5 rounded-xl bg-orange-500/10 border border-orange-500/20">
                   <Clock className="h-4 w-4 text-orange-400 shrink-0" />
@@ -166,8 +166,8 @@ export default function DashboardPage() {
                 </li>
               )}
               {kpis.inDelivery > 0 && (
-                <li className="flex items-center gap-2 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20">
-                  <Truck className="h-4 w-4 text-amber-400 shrink-0" />
+                <li className="flex items-center gap-2 p-2.5 rounded-xl bg-amber-500/10 border border-amber-300">
+                  <Truck className="h-4 w-4 text-red-600 shrink-0" />
                   <span>{kpis.inDelivery} pedido(s) em rota com entregador.</span>
                 </li>
               )}
@@ -182,3 +182,4 @@ export default function DashboardPage() {
     </AppShell>
   );
 }
+
